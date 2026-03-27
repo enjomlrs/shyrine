@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Nunito:wght@400;700&display=swap');
+
+body {
+    /* Background scene */
+    background-image: url('img/background.jpg');
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; 
+    margin: 0;
+    font-family: 'Nunito', sans-serif;
+    overflow: hidden; /* Prevents scrollbars */
+}
+
+/* Wrapper to hold calculator + characters */
+.scene-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Base style for both images */
+.character {
+    position: absolute;
+    z-index: 0; /* Puts them behind the calculator */
+}
+
+.clover {
+    left: -180px; /* Adjust to move him left/right */
+    bottom: -10px; /* Adjust to move him up/down */
+    height: 250px; /* Clover's height (fine as is) */
+}
+
+/* SOFIA'S NEW POSITION & SIZE */
+.sofia {
+    right: -260px; /* Sofia is wider, so she needs to sit a bit further right */
+    
+    /* Pushes Sofia down so her feet sit at the very base of the scene wrapper,
+       which aligns perfectly with the bottom edge of the calculator card. */
+    bottom: -15px; 
+    
+    /* Making Sofia BIGGER: increasing height from 420px to 460px.
+       This will automatically make her feet align to the bottom and her body wider. */
+    height: 460px; 
+}
+
+.calculator-card {
+    background: #7a1ea1; /* Deep purple */
+    padding: 20px;
+    border-radius: 20px;
+    border: 3px solid #f1c40f; /* Yellow/gold border */
+    position: relative;
+    z-index: 10; /* Keeps calculator in FRONT */
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+}
+
+.screen {
+    width: 270px;
+    min-height: 70px;
+    background: #ffffff;
+    color: #4B0082;
+    padding: 10px 20px;
+    font-size: 2.5rem;
+    font-family: 'Times New Roman', serif;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    border-radius: 10px;
+    word-break: break-all;
+}
+
+/* Perfect circle grid layout */
+.button-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 60px);
+    grid-auto-rows: 60px;
+    gap: 10px;
+}
+
+button {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%; /* Circle buttons */
+    border: none;
+    font-size: 1.3rem;
+    font-family: 'Nunito', sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    transition: transform 0.1s;
+}
+
+button:active {
+    transform: scale(0.92);
+}
+
+/* Exact mockup colors */
+.btn-num { background: #ffffff; color: #4B0082; }
+.btn-pink { background: #d81b60; color: white; }
+.btn-yellow { background: #fbc02d; color: #4B0082; }
+
+/* Custom shapes for the spanning buttons */
+.btn-zero { 
+    grid-column: span 2; 
+    border-radius: 30px; /* Pill */
+}
+.btn-equal { 
+    grid-row: span 2; 
+    border-radius: 30px; /* Tall pill */
+}
